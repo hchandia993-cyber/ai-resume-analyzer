@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071c36">
+  <meta name="description" content="Private, browser-based resume and ATS parsing analysis with skills-based role alignment.">
+  <title>Resume IQ — AI Resume Analyzer</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="assets/vercel_app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Resume IQ home"><span class="brand-icon">R</span><span><b>Resume IQ</b><small>AI RESUME ANALYZER</small></span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#home" data-view="home"><span>⌂</span>Overview</a>
+        <a class="nav-link" href="#upload" data-view="upload"><span>↑</span>Upload resume</a>
+        <a class="nav-link" href="#analysis" data-view="analysis"><span>▤</span>Resume analysis</a>
+        <a class="nav-link" href="#matching" data-view="matching"><span>◎</span>Role alignment</a>
+        <a class="nav-link" href="#ats" data-view="ats"><span>▦</span>ATS compatibility</a>
+        <a class="nav-link" href="#recommendations" data-view="recommendations"><span>✧</span>Recommendations</a>
+        <a class="nav-link" href="#about" data-view="about"><span>ⓘ</span>About</a>
+      </nav>
+      <div class="privacy-card"><span class="privacy-dot"></span><b>Private by design</b><p>Your PDF is analyzed in this browser. It is not uploaded or saved.</p></div>
+      <div class="sidebar-foot">Clear this page to remove your resume from memory.</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">CAREER TOOLKIT</span><span class="top-title">AI Resume Analyzer</span></div><span class="local-badge"><i></i> Private, browser-based analysis</span></header>
+      <section class="view active" id="view-home">
+        <div class="hero"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-content"><span class="hero-kicker">Career documents, clearly understood</span><h1>Turn your experience<br><em>into your advantage.</em></h1><p>Get an evidence-based resume review, see how your skills align with a role, and identify practical next steps — all in your browser.</p><button class="btn btn-light" data-go="upload">Analyze my resume <span>→</span></button></div><div class="hero-graphic"><div class="doc-card"><div class="doc-head"><span></span><span></span><span></span></div><div class="doc-avatar"></div><div class="doc-line wide"></div><div class="doc-line"></div><div class="doc-section"></div><div class="doc-line wide"></div><div class="doc-line short"></div><div class="doc-section"></div><div class="doc-line"></div><div class="doc-line wide"></div><div class="score-chip"><strong>Ready</strong><small>Resume insights</small></div></div></div></div>
+        <div class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>A more focused job search</h2></div><span class="muted">Private by design. No account or server upload.</span></div>
+        <div class="feature-grid"><article class="feature"><span class="feature-icon blue">01</span><h3>Extract & review</h3><p>Extract selectable PDF text locally and review the evidence before analysis.</p></article><article class="feature"><span class="feature-icon violet">02</span><h3>See the evidence</h3><p>Review recognized skills, experience, education, and a transparent document checklist.</p></article><article class="feature"><span class="feature-icon teal">03</span><h3>Compare & improve</h3><p>Compare recognized skills with role requirements and prioritize relevant resume updates.</p></article></div>
+        <div class="notice"><span>ⓘ</span><p>Results summarize document evidence and skill alignment. They do not predict hiring decisions.</p></div>
+      </section>
+      <section class="view" id="view-upload">
+        <div class="page-intro"><span class="eyebrow">STEP 1 · YOUR RESUME</span><h1>Upload a resume</h1><p>Choose a selectable-text PDF or DOCX file up to 10 MB. Scanned image-only PDFs need OCR, which this tool does not perform.</p></div>
+        <div class="panel upload-panel"><label class="dropzone" for="resume-file"><span class="upload-icon">↑</span><strong>Drop a PDF or Word document here</strong><span>or <u>browse files</u></span><small>PDF or DOCX · 10 MB maximum</small><input type="file" id="resume-file" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx"></label><div id="upload-status" class="status" role="status"></div><div id="review-wrap" class="review-wrap hidden"><div class="review-top"><div><span class="eyebrow">EXTRACTED TEXT</span><h3 id="file-name">Resume text</h3></div><button class="btn btn-quiet" id="clear-resume">Remove resume</button></div><textarea id="resume-text" aria-label="Review extracted resume text" readonly></textarea><p class="subtle">Review the extracted text before using the analysis.</p></div></div>
+      </section>
+      <section class="view" id="view-analysis">
+        <div class="page-intro"><span class="eyebrow">STEP 2 · RESUME INSIGHTS</span><h1>Resume analysis</h1><p>A transparent view of the evidence found in your document.</p></div><div id="analysis-empty" class="empty-state"><span>▤</span><h3>Upload a resume to see your analysis</h3><button class="btn btn-primary" data-go="upload">Upload PDF</button></div><div id="analysis-result" class="hidden"></div>
+      </section>
+      <section class="view" id="view-matching">
+        <div class="page-intro"><span class="eyebrow">STEP 3 · ROLE ALIGNMENT</span><h1>Role alignment</h1><p>See which recognized skills match the role, which may need stronger evidence, and how alignment differs by skill group.</p></div><div id="matching-empty" class="empty-state"><span>◎</span><h3>Upload a resume to compare it with a role</h3><button class="btn btn-primary" data-go="upload">Upload PDF</button></div><div id="matching-work" class="hidden"><div class="panel"><label class="field-label" for="job-description">Job description</label><textarea id="job-description" class="job-input" placeholder="Paste the full job description, including required and preferred qualifications..."></textarea><div class="field-foot"><span>Text is processed in this browser.</span><button class="btn btn-primary" id="compare-button">Analyze skill match</button></div></div><div id="matching-result"></div></div>
+      </section>
+      <section class="view" id="view-ats"><div class="page-intro"><span class="eyebrow">STEP 4 · PARSING CHECK</span><h1>ATS compatibility</h1><p>An explainable parsing estimate based on extracted text, recognizable sections, and optional job-specific skill signals. It is not a commercial ATS score.</p></div><div id="ats-empty" class="empty-state"><span>▦</span><h3>Upload a resume to review its parsing signals</h3><button class="btn btn-primary" data-go="upload">Upload PDF or DOCX</button></div><div id="ats-work" class="hidden"><article class="panel ats-intro"><div><span class="eyebrow">TRANSPARENT HEURISTIC</span><h2>Review the signals before applying</h2><p class="muted">This check evaluates text extraction and structure. It does not assess your worth or predict hiring decisions.</p></div><button class="btn btn-primary" id="run-ats">Run ATS review</button></article><div id="ats-result"></div></div></section>
+      <section class="view" id="view-recommendations"><div class="page-intro"><span class="eyebrow">STEP 5 · NEXT STEPS</span><h1>Recommendations</h1><p>Practical suggestions based on detected evidence, not assumptions.</p></div><div id="recommendations-empty" class="empty-state"><span>✧</span><h3>Upload a resume to see suggestions</h3><button class="btn btn-primary" data-go="upload">Upload PDF</button></div><div id="recommendations-result"></div></section>
+      <section class="view" id="view-about"><div class="page-intro"><span class="eyebrow">ABOUT THIS TOOL</span><h1>How the analysis works</h1><p>Simple, inspectable signals that help you review a document.</p></div><div class="about-grid"><article class="panel"><h3>What it checks</h3><p>Selectable PDF or DOCX text, contact evidence, education lines, common resume sections, and phrase matches from an editable skill dictionary.</p><p>Role alignment compares recognized skills by group and gives extra weight to skills described as required. Preferred qualifications receive lower weight. Text similarity is reported separately.</p></article><article class="panel"><h3>What scores mean</h3><p>The completeness rubric awards points for contact information (15), skills (20), education (15), projects (20), experience (20), and certifications (10).</p><p>These scores are heuristic document signals. They are not hiring predictions or verified qualifications.</p></article><article class="panel privacy-wide"><h3>Privacy</h3><p>The PDF or DOCX is read in memory by your browser. The page does not send resume text or contact details to a server, database, analytics service, or AI API. Reload or close the page to clear it.</p></article></div></section>
+      <footer class="footer"><span>Resume IQ</span><span>Thoughtful tools for your next opportunity.</span><span>Developed by Muhammad Husnain Sabir</span></footer>
+    </main>
+  </div>
+  <script type="module" src="assets/vercel_app.js"></script>
+</body>
+</html>
